@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Canva Auth - Personal Guide Content Agent</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .code {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 14px;
+            margin: 20px 0;
+            word-break: break-all;
+        }
+        .success {
+            color: #28a745;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .instructions {
+            text-align: left;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Canva Authentication</h1>
+        <div class="success">✅ Authentication Successful!</div>
+
+        <p>Copy the authorization code below and paste it into your terminal:</p>
+
+        <div class="code" id="authCode">
+            Loading authorization code...
+        </div>
+
+        <div class="instructions">
+            <h3>Next Steps:</h3>
+            <ol>
+                <li>Copy the code above</li>
+                <li>Go back to your terminal</li>
+                <li>Paste the code when prompted</li>
+                <li>Your Canva integration will be activated!</li>
+            </ol>
+        </div>
+
+        <p><small>You can close this window after copying the code.</small></p>
+    </div>
+
+    <script>
+        // Extract authorization code from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const error = urlParams.get('error');
+
+        if (error) {
+            document.getElementById('authCode').innerHTML = `<span style="color: red;">Error: ${error}</span>`;
+        } else if (code) {
+            document.getElementById('authCode').textContent = code;
+        } else {
+            document.getElementById('authCode').innerHTML = '<span style="color: orange;">No authorization code found in URL</span>';
+        }
+
+        // Also log to console for easy copying
+        if (code) {
+            console.log('Canva Authorization Code:', code);
+        }
+    </script>
+</body>
+</html>
